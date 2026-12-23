@@ -1,9 +1,9 @@
-# ExerciseLib
+# ExercisesLib
 
 Public standalone exercise database, media store (**GIFs & images**), and REST API covering **2,082 unique exercises**.
 
-- Suggested host URL: `https://exerciselib.vercel.app` (or `https://api.exerciselib.dev`)
-- Suggested GitHub repo: `exerciselib`
+- Suggested host URL: `https://exerciseslib.vercel.app` (or `https://api.exerciseslib.dev`)
+- Suggested GitHub repo: `exerciseslib`
 - Read (`GET`) endpoints are **public** with CDN edge caching (`s-maxage=300`).
 - Write (`POST` / `PUT` / `DELETE`) endpoints are **protected** by `ADMIN_API_KEY` (`x-api-key` header or `Authorization: Bearer <key>`).
 
@@ -26,7 +26,7 @@ Public standalone exercise database, media store (**GIFs & images**), and REST A
 ## Quickstart (Local)
 
 ```bash
-cd exerciselib
+cd exerciseslib
 cp .env.example .env
 npm install
 ```
@@ -65,23 +65,23 @@ npm run dev
 
 ## Deploy Live (Vercel + MongoDB Atlas)
 
-1. **Commit & push** `exerciselib/` to GitHub (`origin`), or move it into its own standalone `exerciselib` repo.
-2. **Create a new Vercel project** named **`exerciselib`**:
-   - **Root Directory**: `exerciselib` (leave blank if using a standalone repo)
+1. **Commit & push** `exerciseslib/` to GitHub (`origin`), or move it into its own standalone `exerciseslib` repo.
+2. **Create a new Vercel project** named **`exerciseslib`**:
+   - **Root Directory**: `exerciseslib` (leave blank if using a standalone repo)
    - **Framework Preset**: Other
 3. **Add Environment Variables** in Vercel:
-   - `MONGO_URI` — your MongoDB Atlas connection string (e.g. `mongodb+srv://.../exerciselib`)
-   - `PUBLIC_BASE_URL` — `https://exerciselib.vercel.app` (or your CDN URL if hosting media on Cloudflare R2 / S3 / Cloudinary)
+   - `MONGO_URI` — your MongoDB Atlas connection string (e.g. `mongodb+srv://.../exerciseslib`)
+   - `PUBLIC_BASE_URL` — `https://exerciseslib.vercel.app` (or your CDN URL if hosting media on Cloudflare R2 / S3 / Cloudinary)
    - `ADMIN_API_KEY` — a strong secret key to protect `POST`/`PUT`/`DELETE` (leave empty for a strictly read-only public API)
 4. **Seed MongoDB Atlas** once from your machine:
    ```bash
-   cd exerciselib
-   MONGO_URI="mongodb+srv://YOUR_ATLAS_URI/exerciselib" npm run seed
+   cd exerciseslib
+   MONGO_URI="mongodb+srv://YOUR_ATLAS_URI/exerciseslib" npm run seed
    ```
 5. **Verify live**:
-   - `GET https://exerciselib.vercel.app/`
-   - `GET https://exerciselib.vercel.app/api/exercises/meta`
-   - `GET https://exerciselib.vercel.app/api/exercises?limit=20&bodyPart=chest`
+   - `GET https://exerciseslib.vercel.app/`
+   - `GET https://exerciseslib.vercel.app/api/exercises/meta`
+   - `GET https://exerciseslib.vercel.app/api/exercises?limit=20&bodyPart=chest`
 
 > **Media hosting note:** Vercel serverless functions cannot bundle hundreds of MB of local GIFs/images in `data/media/`. Until you upload `data/media/` to object storage (Cloudflare R2, AWS S3, or Cloudinary) and set `PUBLIC_BASE_URL` to that bucket/CDN URL, keep using the HTTPS URLs already stored in `exercises.json` (saved into MongoDB automatically by `npm run seed`).
 

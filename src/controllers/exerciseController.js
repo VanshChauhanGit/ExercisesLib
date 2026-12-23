@@ -1,5 +1,15 @@
 import mongoose from "mongoose";
 import Exercise from "../models/Exercise.js";
+import {
+  listLocal,
+  metaLocal,
+  randomLocal,
+  getOneLocal,
+  createLocal,
+  updateLocal,
+  deleteLocal,
+  getSummaryData,
+} from "../services/localStore.js";
 
 function toSlug(name = "") {
   return name
@@ -77,6 +87,10 @@ function buildFilter(query) {
 
 export async function listExercises(req, res) {
   try {
+    if (req.dataSource === "local-json") {
+      return res.json(listLocal(req));
+    }
+
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(200, Math.max(1, Number(req.query.limit) || 50));
     const sortBy = ["name", "bodyPart", "target", "equipment", "difficulty", "createdAt"].includes(
@@ -111,6 +125,10 @@ export async function listExercises(req, res) {
 
 export async function getMeta(req, res) {
   try {
+    if (req.dataSource === "local-json") {
+      return res.json(metaLocal());
+    }
+
     const [total, bodyParts, targets, equipment, difficulties, categories] =
       await Promise.all([
         Exercise.countDocuments(),
@@ -134,8 +152,58 @@ export async function getMeta(req, res) {
   }
 }
 
+export async function getSummary(req, res) {
+  try {
+    if (req.dataSource === "local-json") {
+      return res.json(getSummaryData());
+    }
+
+    const [totalExercises, withGif, withImages, withInstructions, bpAgg, diffAgg, eqAgg] =
+      await Promise.all([
+        Exercise.countDocuments(),
+        Exercise.countDocuments({
+          $or: [{ gifUrl: { $ne: null } }, { "media.localGif": { $ne: null } }],
+        }),
+        Exercise.countDocuments({
+          $or: [
+            { imageUrl: { $ne: null } },
+            { "media.thumbnailUrl": { $ne: null } },
+            { "media.images.0": { $exists: true } },
+          ],
+        }),
+        Exercise.countDocuments({ "instructions.0": { $exists: true } }),
+        Exercise.aggregate([{ $group: { _id: "$bodyPart", count: { $sum: 1 } } }]),
+        Exercise.aggregate([{ $group: { _id: "$difficulty", count: { $sum: 1 } } }]),
+        Exercise.aggregate([{ $group: { _id: "$equipment", count: { $sum: 1 } } }]),
+      ]);
+
+    const toMap = (rows) =>
+      rows.reduce((acc, row) => {
+        if (row._id) acc[row._id] = row.count;
+        return acc;
+      }, {});
+
+    res.json({
+      totalExercises,
+      withGif,
+      withImages,
+      withInstructions,
+      byBodyPart: toMap(bpAgg),
+      byDifficulty: toMap(diffAgg),
+      byEquipment: toMap(eqAgg),
+      generatedAt: new Date().toISOString(),
+    });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to fetch summary", error: err.message });
+  }
+}
+
 export async function getRandomExercises(req, res) {
   try {
+    if (req.dataSource === "local-json") {
+      return res.json(randomLocal(req));
+    }
+
     const count = Math.min(50, Math.max(1, Number(req.query.count) || 5));
     const filter = buildFilter(req.query);
     const docs = await Exercise.aggregate([
@@ -153,6 +221,15 @@ export async function getRandomExercises(req, res) {
 export async function getExercise(req, res) {
   try {
     const { idOrSlug } = req.params;
+
+    if (req.dataSource === "local-json") {
+      const doc = getOneLocal(idOrSlug, req);
+      if (!doc) {
+        return res.status(404).json({ message: "Exercise not found" });
+      }
+      return res.json(doc);
+    }
+
     const orQuery = [{ exerciseId: idOrSlug }, { slug: idOrSlug }];
     if (mongoose.Types.ObjectId.isValid(idOrSlug)) {
       orQuery.push({ _id: idOrSlug });
@@ -176,6 +253,11 @@ export async function createExercise(req, res) {
       });
     }
 
+    if (req.dataSource === "local-json") {
+      const created = createLocal(body, req);
+      return res.status(201).json(created);
+    }
+
     const exerciseId = body.exerciseId || body.id || `custom-${Date.now()}`;
     const slug = body.slug || toSlug(body.name);
 
@@ -196,6 +278,15 @@ export async function createExercise(req, res) {
 export async function updateExercise(req, res) {
   try {
     const { idOrSlug } = req.params;
+
+    if (req.dataSource === "local-json") {
+      const updated = updateLocal(idOrSlug, req.body || {}, req);
+      if (!updated) {
+        return res.status(404).json({ message: "Exercise not found" });
+      }
+      return res.json(updated);
+    }
+
     const orQuery = [{ exerciseId: idOrSlug }, { slug: idOrSlug }];
     if (mongoose.Types.ObjectId.isValid(idOrSlug)) {
       orQuery.push({ _id: idOrSlug });
@@ -217,6 +308,15 @@ export async function updateExercise(req, res) {
 export async function deleteExercise(req, res) {
   try {
     const { idOrSlug } = req.params;
+
+    if (req.dataSource === "local-json") {
+      const deleted = deleteLocal(idOrSlug);
+      if (!deleted) {
+        return res.status(404).json({ message: "Exercise not found" });
+      }
+      return res.json(deleted);
+    }
+
     const orQuery = [{ exerciseId: idOrSlug }, { slug: idOrSlug }];
     if (mongoose.Types.ObjectId.isValid(idOrSlug)) {
       orQuery.push({ _id: idOrSlug });

@@ -24,7 +24,7 @@ async function main() {
     countFiles(IMG_DIR),
   ]);
 
-  console.log("=== ExerciseLib Stats ===");
+  console.log("=== ExercisesLib Stats ===");
   console.log(`Total exercises:      ${summary.totalExercises}`);
   console.log(`With GIF URL:         ${summary.withGif}`);
   console.log(`With image URLs:      ${summary.withImages}`);

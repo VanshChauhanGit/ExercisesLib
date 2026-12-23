@@ -5,9 +5,13 @@ import connectDB from "./src/config/db.js";
 const PORT = Number(process.env.PORT) || 5050;
 
 async function start() {
-  await connectDB();
+  try {
+    await connectDB({ timeoutMs: 2500 });
+  } catch (err) {
+    console.warn(`MongoDB unavailable (${err.message}). Serving live API from data/exercises.json.`);
+  }
   app.listen(PORT, () => {
-    console.log(`Exercise Store API running at http://localhost:${PORT}`);
+    console.log(`ExercisesLib running at http://localhost:${PORT}`);
   });
 }
 

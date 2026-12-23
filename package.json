@@ -1,7 +1,7 @@
 {
-  "name": "exerciselib",
+  "name": "exerciseslib",
   "version": "1.0.0",
-  "description": "ExerciseLib — Public standalone exercise database, media store (images & GIFs), and REST API (2,000+ exercises)",
+  "description": "ExercisesLib — Public standalone exercise database, media store (images & GIFs), and REST API (2,000+ exercises)",
   "main": "server.js",
   "type": "module",
   "scripts": {
