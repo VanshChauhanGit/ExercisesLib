@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://exerciseslib.vercel.app/sitemap.xml

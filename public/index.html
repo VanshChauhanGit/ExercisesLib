@@ -1,607 +1,746 @@
 <!doctype html>
 <html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="ExercisesLib — Standalone exercise database, GIF & image media store, and live public REST API with 2,082 unique exercises."
-    />
-    <title>ExercisesLib — Exercise Database & Live REST API</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("exerciseslib-theme");
-          document.documentElement.setAttribute(
-            "data-theme",
-            saved === "dark" ? "dark" : "light"
-          );
-        } catch (e) {}
-      })();
-    </script>
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#explorer">Skip to exercise explorer</a>
 
-    <header class="site-header" id="top">
-      <div class="container header-inner">
-        <a href="#top" class="brand" aria-label="ExercisesLib home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-              <rect x="2" y="10" width="4" height="12" rx="1.5" fill="currentColor" />
-              <rect x="6" y="7" width="3.5" height="18" rx="1.5" fill="currentColor" />
-              <rect x="9.5" y="14.2" width="13" height="3.6" rx="1" fill="currentColor" />
-              <rect x="22.5" y="7" width="3.5" height="18" rx="1.5" fill="currentColor" />
-              <rect x="26" y="10" width="4" height="12" rx="1.5" fill="currentColor" />
-            </svg>
-          </span>
-          <span class="brand-word">ExercisesLib</span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="ExercisesLib is an open standalone exercise database, media store, and live REST API with 2,082 deduplicated gym exercises, muscle targets, step-by-step instructions, and instant endpoint testing." />
+  <meta name="keywords"
+    content="exercise API, fitness REST API, workout database, gym exercises JSON, exercise GIF API, free exercise db, muscle target API, ExercisesLib" />
+  <meta name="author" content="Vansh Chauhan" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#e84a27" />
+  <link rel="canonical" href="https://exerciseslib.vercel.app/" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=9" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:site_name" content="ExercisesLib" />
+  <meta property="og:title" content="ExercisesLib — Open Exercise Database & Live REST API" />
+  <meta property="og:description"
+    content="Browse 2,082 deduplicated gym exercises with form media, muscle targets, and instructions—and test every public REST API endpoint live." />
+  <meta property="og:url" content="https://exerciseslib.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://exerciseslib.vercel.app/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ExercisesLib — 2,082 gym exercises in one live REST API" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ExercisesLib — Open Exercise Database & Live REST API" />
+  <meta name="twitter:description"
+    content="2,082 unique gym exercises, muscle targets, instructions, and live public API testing." />
+  <meta name="twitter:image" content="https://exerciseslib.vercel.app/og-image.jpg" />
+
+  <title>ExercisesLib — Open Exercise Database & Live REST API</title>
+
+  <!-- Structured Data (JSON-LD) for rich search results -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "ExercisesLib",
+            "url": "https://exerciseslib.vercel.app/",
+            "logo": "https://exerciseslib.vercel.app/logo.jpg",
+            "sameAs": ["https://github.com/VanshChauhanGit/ExercisesLib"]
+          },
+          {
+            "@type": "WebSite",
+            "name": "ExercisesLib",
+            "url": "https://exerciseslib.vercel.app/",
+            "description": "Open standalone exercise database and live public REST API with 2,082 exercises."
+          },
+          {
+            "@type": "Dataset",
+            "name": "ExercisesLib Exercise Dataset",
+            "description": "Normalized, deduplicated dataset of 2,082 gym exercises with body parts, target muscles, equipment, difficulty levels, instructions, and form media URLs.",
+            "url": "https://exerciseslib.vercel.app/",
+            "license": "https://unlicense.org/",
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://exerciseslib.vercel.app/api/exercises"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://exerciseslib.vercel.app/api/exercises/meta"
+              }
+            ]
+          },
+          {
+            "@type": "WebAPI",
+            "name": "ExercisesLib REST API",
+            "url": "https://exerciseslib.vercel.app/api/info",
+            "documentation": "https://exerciseslib.vercel.app/#docs",
+            "description": "Public read-only REST API with search, filtering, pagination, random sampling, and metadata for 2,082 gym exercises."
+          }
+        ]
+      }
+    </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("exerciseslib-theme");
+        document.documentElement.setAttribute(
+          "data-theme",
+          saved === "dark" ? "dark" : "light"
+        );
+      } catch (e) { }
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#explorer">Skip to exercise explorer</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="ExercisesLib home">
+        <img class="brand-logo" src="/logo.jpg?v=5" alt="ExercisesLib logo" width="42" height="42" />
+        <span class="brand-word">ExercisesLib</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#explorer">Explorer</a>
+        <a href="#playground">API Playground</a>
+        <a href="#analytics">Datasets</a>
+        <a href="#docs">Endpoints</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="source-pill" id="sourcePill" title="Active API data backend">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="sourceLabel">Connecting</span>
+        </div>
+
+        <a href="https://github.com/VanshChauhanGit/ExercisesLib" target="_blank" rel="noreferrer" class="github-btn"
+          aria-label="View ExercisesLib on GitHub" title="GitHub repository">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
         </a>
 
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#explorer">Explorer</a>
-          <a href="#playground">API Playground</a>
-          <a href="#analytics">Datasets</a>
-          <a href="#docs">Endpoints</a>
-        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch color theme"
+          title="Toggle light and dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.5" />
+            <path
+              d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
 
-        <div class="header-actions">
-          <div class="source-pill" id="sourcePill" title="Active API data backend">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="sourceLabel">Connecting</span>
-          </div>
-
-          <button
-            type="button"
-            class="theme-toggle"
-            id="themeToggle"
-            aria-label="Switch color theme"
-            title="Toggle light and dark theme"
-          >
-            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="4.5" />
-              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
-            </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z" />
-            </svg>
-          </button>
-
-          <a href="#playground" class="btn btn-primary btn-sm">Test API</a>
-        </div>
+        <a href="#playground" class="btn btn-primary btn-sm">Test API</a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <!-- Hero Section -->
-      <section class="hero">
-        <div class="hero-backdrop" aria-hidden="true">
-          <div class="grid-mesh"></div>
-          <div class="plate-glow"></div>
-        </div>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="grid-mesh"></div>
+        <div class="plate-glow"></div>
+      </div>
 
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="hero-kicker">Open exercise database and REST API</p>
-            <h1 class="hero-title">
-              Built for training apps. Ready for live queries.
-            </h1>
-            <p class="hero-lead">
-              Browse <strong>2,082</strong> deduplicated gym exercises with form
-              GIFs, step-by-step instructions, and muscle targets—then test
-              every public endpoint live against the backend.
-            </p>
-
-            <div class="hero-cta-row">
-              <a href="#playground" class="btn btn-primary btn-lg">
-                Run all API tests
-              </a>
-              <a href="#explorer" class="btn btn-secondary btn-lg">
-                Browse exercises
-              </a>
-            </div>
-
-            <dl class="hero-metrics" aria-label="Dataset summary">
-              <div class="metric">
-                <dt>Exercises</dt>
-                <dd data-counter="2082" id="metricTotal">2,082</dd>
-              </div>
-              <div class="metric">
-                <dt>Animated GIFs</dt>
-                <dd data-counter="1316" id="metricGifs">1,316</dd>
-              </div>
-              <div class="metric">
-                <dt>Body parts</dt>
-                <dd data-counter="10" id="metricBodyParts">10</dd>
-              </div>
-              <div class="metric">
-                <dt>Equipment types</dt>
-                <dd data-counter="29" id="metricEquipment">29</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="hero-stage" aria-live="polite">
-            <article class="spotlight-card" id="heroSpotlight">
-              <div class="spotlight-topbar">
-                <span class="spotlight-badge" id="spotBadge">Live sample</span>
-                <div class="spotlight-controls">
-                  <button
-                    type="button"
-                    class="icon-btn"
-                    id="spotPrev"
-                    aria-label="Previous featured exercise"
-                    title="Previous exercise"
-                  >
-                    &#8592;
-                  </button>
-                  <button
-                    type="button"
-                    class="icon-btn"
-                    id="spotNext"
-                    aria-label="Next featured exercise"
-                    title="Next exercise"
-                  >
-                    &#8594;
-                  </button>
-                </div>
-              </div>
-
-              <div class="spotlight-media">
-                <img
-                  id="spotImage"
-                  src=""
-                  alt="Featured exercise demonstration"
-                  loading="eager"
-                />
-                <div class="spotlight-media-fallback" id="spotFallback" hidden>
-                  <span>Loading movement preview</span>
-                </div>
-                <div class="spotlight-media-pill" id="spotMediaType">GIF</div>
-              </div>
-
-              <div class="spotlight-body">
-                <h2 class="spotlight-title" id="spotTitle">Loading exercise...</h2>
-                <div class="tag-row" id="spotTags"></div>
-                <div class="spotlight-footer">
-                  <code class="spot-endpoint" id="spotEndpoint">GET /api/exercises/...</code>
-                  <button type="button" class="btn btn-ghost btn-sm" id="spotInspect">
-                    Inspect JSON
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Subtle kinetic marquee ticker -->
-        <div class="ticker" aria-hidden="true">
-          <div class="ticker-track">
-            <span>Chest</span><span>Back</span><span>Upper Legs</span><span>Shoulders</span>
-            <span>Upper Arms</span><span>Waist</span><span>Lower Legs</span><span>Lower Arms</span>
-            <span>Cardio</span><span>Neck</span><span>Barbell</span><span>Dumbbell</span>
-            <span>Kettlebell</span><span>Cable</span><span>Body Weight</span><span>Smith Machine</span>
-            <span>Chest</span><span>Back</span><span>Upper Legs</span><span>Shoulders</span>
-            <span>Upper Arms</span><span>Waist</span><span>Lower Legs</span><span>Lower Arms</span>
-            <span>Cardio</span><span>Neck</span><span>Barbell</span><span>Dumbbell</span>
-            <span>Kettlebell</span><span>Cable</span><span>Body Weight</span><span>Smith Machine</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Exercise Explorer -->
-      <section class="section" id="explorer">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Exercise explorer</h2>
-              <p class="section-sub">
-                Filter live from <code>GET /api/exercises</code> and open any movement for form media, steps, and raw JSON.
-              </p>
-            </div>
-            <div class="section-head-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="randomFiveBtn">
-                Shuffle 6 random
-              </button>
-              <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">
-                Reset filters
-              </button>
-            </div>
-          </div>
-
-          <!-- Body part filter chips -->
-          <div class="chip-bar" id="bodyPartChips" role="tablist" aria-label="Filter by body part">
-            <button type="button" class="chip is-active" data-body-part="all" role="tab" aria-selected="true">
-              All
-            </button>
-          </div>
-
-          <!-- Secondary filter toolbar -->
-          <div class="filter-bar">
-            <label class="search-field">
-              <span class="sr-only">Search exercises</span>
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              <input
-                type="search"
-                id="searchInput"
-                placeholder="Search bench press, squat, abs, dumbbell..."
-                autocomplete="off"
-              />
-            </label>
-
-            <label class="select-field">
-              <span class="select-label">Equipment</span>
-              <select id="equipmentSelect">
-                <option value="all">All equipment</option>
-              </select>
-            </label>
-
-            <label class="select-field">
-              <span class="select-label">Difficulty</span>
-              <select id="difficultySelect">
-                <option value="all">All levels</option>
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="expert">Expert</option>
-              </select>
-            </label>
-
-            <label class="select-field">
-              <span class="select-label">Sort</span>
-              <select id="sortSelect">
-                <option value="name:asc">Name A–Z</option>
-                <option value="name:desc">Name Z–A</option>
-                <option value="difficulty:asc">Difficulty</option>
-                <option value="bodyPart:asc">Body part</option>
-              </select>
-            </label>
-
-            <label class="toggle-pill">
-              <input type="checkbox" id="hasGifCheckbox" />
-              <span>GIF only</span>
-            </label>
-          </div>
-
-          <div class="explorer-status">
-            <p id="resultSummary">Loading exercises...</p>
-            <code id="explorerQueryPreview">GET /api/exercises?page=1&limit=12</code>
-          </div>
-
-          <div class="exercise-grid" id="exerciseGrid" aria-live="polite"></div>
-
-          <div class="pagination" id="pagination">
-            <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn" disabled>
-              Previous
-            </button>
-            <span class="page-info" id="pageInfo">Page 1 of 1</span>
-            <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn" disabled>
-              Next
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Live API Playground & Automated Endpoint Test Suite -->
-      <section class="section section-tinted" id="playground">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Live API playground and test suite</h2>
-              <p class="section-sub">
-                Run every public endpoint against the active backend, inspect response timing and headers, and view real JSON or rendered cards.
-              </p>
-            </div>
-            <div class="section-head-actions">
-              <button type="button" class="btn btn-primary" id="runAllTestsBtn">
-                Run all public API tests
-              </button>
-            </div>
-          </div>
-
-          <!-- Automated test results ribbon -->
-          <div class="test-suite-panel" id="testSuitePanel">
-            <div class="test-suite-head">
-              <div>
-                <h3 class="panel-heading">Public endpoint health check</h3>
-                <p class="panel-note" id="suiteSummary">
-                  Click "Run all public API tests" to verify every public GET route live.
-                </p>
-              </div>
-              <div class="suite-pills" id="suiteCounters">
-                <span class="status-chip">6 routes ready</span>
-              </div>
-            </div>
-            <div class="test-list" id="testList"></div>
-          </div>
-
-          <!-- Two-pane interactive request builder + response viewer -->
-          <div class="playground-grid">
-            <aside class="playground-left">
-              <div class="endpoint-list" id="endpointList" role="tablist" aria-label="Select API endpoint">
-                <button type="button" class="endpoint-item is-active" data-endpoint="list" role="tab" aria-selected="true">
-                  <span class="http-badge get">GET</span>
-                  <span class="ep-path">/api/exercises</span>
-                  <span class="ep-desc">Search, filter & paginate</span>
-                </button>
-                <button type="button" class="endpoint-item" data-endpoint="meta" role="tab" aria-selected="false">
-                  <span class="http-badge get">GET</span>
-                  <span class="ep-path">/api/exercises/meta</span>
-                  <span class="ep-desc">Distinct taxonomies & count</span>
-                </button>
-                <button type="button" class="endpoint-item" data-endpoint="random" role="tab" aria-selected="false">
-                  <span class="http-badge get">GET</span>
-                  <span class="ep-path">/api/exercises/random</span>
-                  <span class="ep-desc">Random sample w/ filters</span>
-                </button>
-                <button type="button" class="endpoint-item" data-endpoint="detail" role="tab" aria-selected="false">
-                  <span class="http-badge get">GET</span>
-                  <span class="ep-path">/api/exercises/:idOrSlug</span>
-                  <span class="ep-desc">Single exercise record</span>
-                </button>
-                <button type="button" class="endpoint-item" data-endpoint="summary" role="tab" aria-selected="false">
-                  <span class="http-badge get">GET</span>
-                  <span class="ep-path">/api/summary</span>
-                  <span class="ep-desc">Counts & media coverage</span>
-                </button>
-                <button type="button" class="endpoint-item" data-endpoint="info" role="tab" aria-selected="false">
-                  <span class="http-badge get">GET</span>
-                  <span class="ep-path">/api/info</span>
-                  <span class="ep-desc">API directory & health</span>
-                </button>
-              </div>
-
-              <div class="params-box">
-                <div class="params-head">
-                  <h3>Parameters</h3>
-                  <button type="button" class="btn btn-primary btn-sm" id="sendRequestBtn">
-                    Send request
-                  </button>
-                </div>
-                <div class="params-fields" id="paramsFields"></div>
-              </div>
-
-              <div class="snippet-box">
-                <div class="snippet-tabs" role="tablist" aria-label="Code snippet format">
-                  <button type="button" class="tab-btn is-active" data-snippet="url">URL</button>
-                  <button type="button" class="tab-btn" data-snippet="curl">cURL</button>
-                  <button type="button" class="tab-btn" data-snippet="js">fetch()</button>
-                  <button type="button" class="btn btn-ghost btn-xs copy-snippet-btn" id="copySnippetBtn">
-                    Copy
-                  </button>
-                </div>
-                <pre class="snippet-code"><code id="snippetOutput"></code></pre>
-              </div>
-            </aside>
-
-            <div class="playground-right">
-              <div class="response-topbar">
-                <div class="response-meta">
-                  <span class="status-chip" id="respStatus">Waiting</span>
-                  <span class="meta-text" id="respTime">— ms</span>
-                  <span class="meta-text" id="respSize">— KB</span>
-                  <span class="meta-text" id="respSource">Source: —</span>
-                </div>
-                <div class="response-actions">
-                  <div class="view-switch" role="tablist" aria-label="Response view mode">
-                    <button type="button" class="view-btn is-active" data-view="json">JSON</button>
-                    <button type="button" class="view-btn" data-view="cards">Cards</button>
-                  </div>
-                  <button type="button" class="btn btn-ghost btn-xs" id="copyJsonBtn">Copy JSON</button>
-                  <button type="button" class="btn btn-ghost btn-xs" id="downloadJsonBtn">Download</button>
-                </div>
-              </div>
-
-              <div class="response-body">
-                <pre class="json-viewer" id="jsonViewer"><code>// Send a request to inspect the live response</code></pre>
-                <div class="cards-preview" id="cardsPreview" hidden></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Dataset Analytics -->
-      <section class="section" id="analytics">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">Dataset coverage</h2>
-              <p class="section-sub">
-                Live counts returned by <code>GET /api/summary</code> across body parts, difficulty tiers, and equipment.
-              </p>
-            </div>
-          </div>
-
-          <div class="analytics-grid">
-            <div class="panel">
-              <h3 class="panel-heading">Exercises by body part</h3>
-              <div class="bar-chart" id="bodyPartChart"></div>
-            </div>
-
-            <div class="panel">
-              <h3 class="panel-heading">Top equipment</h3>
-              <div class="bar-chart" id="equipmentChart"></div>
-            </div>
-
-            <div class="panel panel-stack">
-              <div>
-                <h3 class="panel-heading">Difficulty distribution</h3>
-                <div class="bar-chart" id="difficultyChart"></div>
-              </div>
-              <div class="coverage-block">
-                <h3 class="panel-heading">Media and instruction completeness</h3>
-                <div class="coverage-list" id="coverageList"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Endpoint Reference -->
-      <section class="section section-tinted" id="docs">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <h2 class="section-title">API reference</h2>
-              <p class="section-sub">
-                Public read routes are cached at the edge (<code>s-maxage=300</code>). Write routes require <code>x-api-key</code> matching <code>ADMIN_API_KEY</code>.
-              </p>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table class="docs-table">
-              <thead>
-                <tr>
-                  <th>Method</th>
-                  <th>Endpoint</th>
-                  <th>Access</th>
-                  <th>Purpose</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="http-badge get">GET</span></td>
-                  <td><code>/api/info</code></td>
-                  <td>Public</td>
-                  <td>API metadata, version, data source, and endpoint directory</td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge get">GET</span></td>
-                  <td><code>/api/summary</code></td>
-                  <td>Public</td>
-                  <td>Aggregated counts by body part, difficulty, equipment, and media coverage</td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge get">GET</span></td>
-                  <td><code>/api/exercises</code></td>
-                  <td>Public</td>
-                  <td>Search (<code>q</code>), filter, sort (<code>sortBy</code>, <code>order</code>), and paginate (<code>page</code>, <code>limit</code>)</td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge get">GET</span></td>
-                  <td><code>/api/exercises/meta</code></td>
-                  <td>Public</td>
-                  <td>Distinct body parts, targets, equipment, difficulties, categories, and total</td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge get">GET</span></td>
-                  <td><code>/api/exercises/random</code></td>
-                  <td>Public</td>
-                  <td>Random sample (<code>count=1..50</code>) supporting all list filter parameters</td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge get">GET</span></td>
-                  <td><code>/api/exercises/:idOrSlug</code></td>
-                  <td>Public</td>
-                  <td>Full exercise record by <code>exerciseId</code>, <code>slug</code>, or MongoDB <code>_id</code></td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge write">POST</span></td>
-                  <td><code>/api/exercises</code></td>
-                  <td><code>x-api-key</code></td>
-                  <td>Create a new custom exercise document</td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge write">PUT</span></td>
-                  <td><code>/api/exercises/:idOrSlug</code></td>
-                  <td><code>x-api-key</code></td>
-                  <td>Update fields on an existing exercise</td>
-                </tr>
-                <tr>
-                  <td><span class="http-badge del">DELETE</span></td>
-                  <td><code>/api/exercises/:idOrSlug</code></td>
-                  <td><code>x-api-key</code></td>
-                  <td>Remove an exercise by ID or slug</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <div>
-          <p class="footer-brand">ExercisesLib</p>
-          <p class="footer-note">
-            Metadata merged from <code>free-exercise-db</code> (Unlicense) and <code>exercises-dataset</code> (review Gym visual attribution before commercial redistribution).
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">Open exercise database and REST API</p>
+          <h1 class="hero-title">
+            <span class="hero-line">Every rep. Every muscle.</span>
+            <span class="hero-line hero-line-accent">One live API.</span>
+          </h1>
+          <p class="hero-lead">
+            Query <strong>2,082</strong> deduplicated gym exercises with form media,
+            muscle targets, and step-by-step instructions—zero API key required for reads.
           </p>
-        </div>
-        <div class="footer-links">
-          <a href="/api/info" target="_blank" rel="noreferrer">/api/info</a>
-          <a href="/api/exercises/meta" target="_blank" rel="noreferrer">/api/exercises/meta</a>
-          <a href="/api/summary" target="_blank" rel="noreferrer">/api/summary</a>
-          <a href="#top">Back to top</a>
-        </div>
-      </div>
-    </footer>
 
-    <!-- Exercise Detail Dialog -->
-    <dialog class="exercise-dialog" id="exerciseDialog" aria-labelledby="dialogTitle">
-      <div class="dialog-shell">
-        <header class="dialog-head">
-          <div>
-            <p class="dialog-eyebrow" id="dialogEyebrow">Exercise detail</p>
-            <h2 class="dialog-title" id="dialogTitle">Exercise</h2>
+          <div class="hero-cta-row">
+            <a href="#playground" class="btn btn-primary btn-lg">
+              Run all API tests
+            </a>
+            <a href="#explorer" class="btn btn-secondary btn-lg">
+              Browse exercises
+            </a>
           </div>
-          <button type="button" class="icon-btn" id="dialogClose" aria-label="Close detail dialog">
-            &#10005;
-          </button>
-        </header>
 
-        <div class="dialog-tabs" role="tablist" aria-label="Exercise detail view">
-          <button type="button" class="tab-btn is-active" data-dialog-tab="overview">Overview</button>
-          <button type="button" class="tab-btn" data-dialog-tab="json">Live JSON</button>
+          <dl class="hero-metrics" aria-label="Dataset summary">
+            <div class="metric">
+              <dt>Exercises</dt>
+              <dd data-counter="2082" id="metricTotal">2,082</dd>
+            </div>
+            <div class="metric">
+              <dt>Animated GIFs</dt>
+              <dd data-counter="1316" id="metricGifs">1,316</dd>
+            </div>
+            <div class="metric">
+              <dt>Body parts</dt>
+              <dd data-counter="10" id="metricBodyParts">10</dd>
+            </div>
+            <div class="metric">
+              <dt>Equipment types</dt>
+              <dd data-counter="29" id="metricEquipment">29</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="dialog-body" id="dialogOverview">
-          <div class="dialog-media-col">
-            <div class="dialog-media-frame">
-              <img id="dialogImg" src="" alt="" />
-              <div class="spotlight-media-fallback" id="dialogImgFallback" hidden>
-                No preview image available
+        <div class="hero-stage" aria-live="polite">
+          <div class="flow-card" id="heroFlowCard">
+            <div class="flow-head">
+              <div class="flow-dots" aria-hidden="true">
+                <span class="dot-red"></span>
+                <span class="dot-amber"></span>
+                <span class="dot-green"></span>
+              </div>
+              <span class="flow-meta" id="heroLatency">REST v1.0 · connecting...</span>
+            </div>
+
+            <div class="flow-tabs" role="tablist" aria-label="Live API flow scenarios">
+              <button type="button" class="flow-tab is-active" data-hero-ep="/api/exercises?bodyPart=chest&limit=1" data-hero-mode="filter" role="tab" aria-selected="true">
+                <span class="flow-tab-dot"></span>Filter query
+              </button>
+              <button type="button" class="flow-tab" data-hero-ep="/api/exercises/random?count=1&hasGif=true" data-hero-mode="random" role="tab" aria-selected="false">
+                <span class="flow-tab-dot"></span>Random pick
+              </button>
+              <button type="button" class="flow-tab" data-hero-ep="/api/exercises/meta" data-hero-mode="meta" role="tab" aria-selected="false">
+                <span class="flow-tab-dot"></span>Taxonomy
+              </button>
+            </div>
+
+            <div class="flow-query-box">
+              <div class="flow-query-top">
+                <span class="http-badge get">GET</span>
+                <span class="flow-query-label">Live request</span>
+              </div>
+              <code class="flow-query-path" id="heroTermPath">/api/exercises?bodyPart=chest&amp;limit=1</code>
+            </div>
+
+            <ul class="flow-steps" id="heroFlowSteps">
+              <li class="flow-step">
+                <span class="flow-step-icon">&#10003;</span>
+                <span class="flow-step-name">Route matched</span>
+                <code class="flow-step-val" id="flowStepRoute">/api/exercises</code>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-icon">&#10003;</span>
+                <span class="flow-step-name">Backend queried</span>
+                <code class="flow-step-val" id="flowStepSource">mongodb</code>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-icon">&#10003;</span>
+                <span class="flow-step-name">Records returned</span>
+                <code class="flow-step-val" id="flowStepCount">loading...</code>
+              </li>
+              <li class="flow-step">
+                <span class="flow-step-icon">&#10003;</span>
+                <span class="flow-step-name">Response status</span>
+                <code class="flow-step-val" id="flowStepStatus">200 OK</code>
+              </li>
+            </ul>
+
+            <div class="flow-output">
+              <div class="flow-output-head">
+                <span class="flow-output-title">Live payload preview</span>
+                <span class="flow-output-meta" id="heroPayloadSize">— KB</span>
+              </div>
+              <pre class="flow-json" id="heroJsonBody"><code>// Waiting for live response...</code></pre>
+              <div class="flow-output-actions">
+                <button type="button" class="flow-pill-btn" id="heroCopyJsonBtn">Copy JSON</button>
+                <a href="#playground" class="flow-pill-btn flow-pill-accent">Open playground</a>
               </div>
             </div>
-            <div class="dialog-thumb-strip" id="dialogThumbStrip"></div>
           </div>
+        </div>
+      </div>
 
-          <div class="dialog-info-col">
-            <div class="tag-row" id="dialogTags"></div>
-            <p class="dialog-desc" id="dialogDesc"></p>
+      <!-- Subtle kinetic marquee ticker -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Chest</span><span>Back</span><span>Upper Legs</span><span>Shoulders</span>
+          <span>Upper Arms</span><span>Waist</span><span>Lower Legs</span><span>Lower Arms</span>
+          <span>Cardio</span><span>Neck</span><span>Barbell</span><span>Dumbbell</span>
+          <span>Kettlebell</span><span>Cable</span><span>Body Weight</span><span>Smith Machine</span>
+          <span>Chest</span><span>Back</span><span>Upper Legs</span><span>Shoulders</span>
+          <span>Upper Arms</span><span>Waist</span><span>Lower Legs</span><span>Lower Arms</span>
+          <span>Cardio</span><span>Neck</span><span>Barbell</span><span>Dumbbell</span>
+          <span>Kettlebell</span><span>Cable</span><span>Body Weight</span><span>Smith Machine</span>
+        </div>
+      </div>
+    </section>
 
-            <dl class="spec-grid" id="dialogSpecs"></dl>
+    <!-- Brand Value Strip -->
+    <section class="pillars-section" aria-label="Key capabilities">
+      <div class="container pillars-grid">
+        <div class="pillar-item">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h16M4 12h10M4 17h13" />
+            </svg>
+          </div>
+          <h3>Normalized schema</h3>
+          <p>Every record shares consistent body parts, target muscles, equipment, difficulty, and step-by-step
+            instructions.</p>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" />
+            </svg>
+          </div>
+          <h3>Edge-cached REST API</h3>
+          <p>Public GET endpoints serve CDN-cached JSON with automatic MongoDB or local dataset fallback.</p>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <h3>Ready for any stack</h3>
+          <p>Zero API keys required for reads, full CORS support, and copyable cURL and fetch() snippets built in.</p>
+        </div>
+      </div>
+    </section>
 
-            <div class="dialog-section">
-              <h3>Instructions</h3>
-              <ol class="instruction-list" id="dialogInstructions"></ol>
+    <!-- Exercise Explorer -->
+    <section class="section" id="explorer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Exercise explorer</h2>
+            <p class="section-sub">
+              Filter live from <code>GET /api/exercises</code> and open any movement for form media, steps, and raw
+              JSON.
+            </p>
+          </div>
+          <div class="section-head-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="randomFiveBtn">
+              Shuffle 6 random
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">
+              Reset filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Body part filter chips -->
+        <div class="chip-bar" id="bodyPartChips" role="tablist" aria-label="Filter by body part">
+          <button type="button" class="chip is-active" data-body-part="all" role="tab" aria-selected="true">
+            All
+          </button>
+        </div>
+
+        <!-- Secondary filter toolbar -->
+        <div class="filter-bar">
+          <label class="search-field">
+            <span class="sr-only">Search exercises</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+            <input type="search" id="searchInput" placeholder="Search bench press, squat, abs, dumbbell..."
+              autocomplete="off" />
+          </label>
+
+          <label class="select-field">
+            <span class="select-label">Equipment</span>
+            <select id="equipmentSelect">
+              <option value="all">All equipment</option>
+            </select>
+          </label>
+
+          <label class="select-field">
+            <span class="select-label">Difficulty</span>
+            <select id="difficultySelect">
+              <option value="all">All levels</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="expert">Expert</option>
+            </select>
+          </label>
+
+          <label class="select-field">
+            <span class="select-label">Sort</span>
+            <select id="sortSelect">
+              <option value="name:asc">Name A–Z</option>
+              <option value="name:desc">Name Z–A</option>
+              <option value="difficulty:asc">Difficulty</option>
+              <option value="bodyPart:asc">Body part</option>
+            </select>
+          </label>
+
+          <label class="toggle-pill">
+            <input type="checkbox" id="hasGifCheckbox" />
+            <span>GIF only</span>
+          </label>
+        </div>
+
+        <div class="explorer-status">
+          <p id="resultSummary">Loading exercises...</p>
+          <code id="explorerQueryPreview">GET /api/exercises?page=1&limit=12</code>
+        </div>
+
+        <div class="exercise-grid" id="exerciseGrid" aria-live="polite"></div>
+
+        <div class="pagination" id="pagination">
+          <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn" disabled>
+            Previous
+          </button>
+          <span class="page-info" id="pageInfo">Page 1 of 1</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn" disabled>
+            Next
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live API Playground & Automated Endpoint Test Suite -->
+    <section class="section section-tinted" id="playground">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Live API playground and test suite</h2>
+            <p class="section-sub">
+              Run every public endpoint against the active backend, inspect response timing and headers, and view real
+              JSON or rendered cards.
+            </p>
+          </div>
+          <div class="section-head-actions">
+            <button type="button" class="btn btn-primary" id="runAllTestsBtn">
+              Run all public API tests
+            </button>
+          </div>
+        </div>
+
+        <!-- Automated test results ribbon -->
+        <div class="test-suite-panel" id="testSuitePanel">
+          <div class="test-suite-head">
+            <div>
+              <h3 class="panel-heading">Public endpoint health check</h3>
+              <p class="panel-note" id="suiteSummary">
+                Click "Run all public API tests" to verify every public GET route live.
+              </p>
+            </div>
+            <div class="suite-pills" id="suiteCounters">
+              <span class="status-chip">6 routes ready</span>
+            </div>
+          </div>
+          <div class="test-list" id="testList"></div>
+        </div>
+
+        <!-- Two-pane interactive request builder + response viewer -->
+        <div class="playground-grid">
+          <aside class="playground-left">
+            <div class="endpoint-list" id="endpointList" role="tablist" aria-label="Select API endpoint">
+              <button type="button" class="endpoint-item is-active" data-endpoint="list" role="tab"
+                aria-selected="true">
+                <span class="http-badge get">GET</span>
+                <span class="ep-path">/api/exercises</span>
+                <span class="ep-desc">Search, filter & paginate</span>
+              </button>
+              <button type="button" class="endpoint-item" data-endpoint="meta" role="tab" aria-selected="false">
+                <span class="http-badge get">GET</span>
+                <span class="ep-path">/api/exercises/meta</span>
+                <span class="ep-desc">Distinct taxonomies & count</span>
+              </button>
+              <button type="button" class="endpoint-item" data-endpoint="random" role="tab" aria-selected="false">
+                <span class="http-badge get">GET</span>
+                <span class="ep-path">/api/exercises/random</span>
+                <span class="ep-desc">Random sample w/ filters</span>
+              </button>
+              <button type="button" class="endpoint-item" data-endpoint="detail" role="tab" aria-selected="false">
+                <span class="http-badge get">GET</span>
+                <span class="ep-path">/api/exercises/:idOrSlug</span>
+                <span class="ep-desc">Single exercise record</span>
+              </button>
+              <button type="button" class="endpoint-item" data-endpoint="summary" role="tab" aria-selected="false">
+                <span class="http-badge get">GET</span>
+                <span class="ep-path">/api/summary</span>
+                <span class="ep-desc">Counts & media coverage</span>
+              </button>
+              <button type="button" class="endpoint-item" data-endpoint="info" role="tab" aria-selected="false">
+                <span class="http-badge get">GET</span>
+                <span class="ep-path">/api/info</span>
+                <span class="ep-desc">API directory & health</span>
+              </button>
+            </div>
+
+            <div class="params-box">
+              <div class="params-head">
+                <h3>Parameters</h3>
+                <button type="button" class="btn btn-primary btn-sm" id="sendRequestBtn">
+                  Send request
+                </button>
+              </div>
+              <div class="params-fields" id="paramsFields"></div>
+            </div>
+
+            <div class="snippet-box">
+              <div class="snippet-tabs" role="tablist" aria-label="Code snippet format">
+                <button type="button" class="tab-btn is-active" data-snippet="url">URL</button>
+                <button type="button" class="tab-btn" data-snippet="curl">cURL</button>
+                <button type="button" class="tab-btn" data-snippet="js">fetch()</button>
+                <button type="button" class="btn btn-ghost btn-xs copy-snippet-btn" id="copySnippetBtn">
+                  Copy
+                </button>
+              </div>
+              <pre class="snippet-code"><code id="snippetOutput"></code></pre>
+            </div>
+          </aside>
+
+          <div class="playground-right">
+            <div class="response-topbar">
+              <div class="response-meta">
+                <span class="status-chip" id="respStatus">Waiting</span>
+                <span class="meta-text" id="respTime">— ms</span>
+                <span class="meta-text" id="respSize">— KB</span>
+                <span class="meta-text" id="respSource">Source: —</span>
+              </div>
+              <div class="response-actions">
+                <div class="view-switch" role="tablist" aria-label="Response view mode">
+                  <button type="button" class="view-btn is-active" data-view="json">JSON</button>
+                  <button type="button" class="view-btn" data-view="cards">Cards</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" id="copyJsonBtn">Copy JSON</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="downloadJsonBtn">Download</button>
+              </div>
+            </div>
+
+            <div class="response-body">
+              <pre class="json-viewer" id="jsonViewer"><code>// Send a request to inspect the live response</code></pre>
+              <div class="cards-preview" id="cardsPreview" hidden></div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="dialog-json-pane" id="dialogJsonPane" hidden>
-          <div class="dialog-json-bar">
-            <code id="dialogEndpointUrl">GET /api/exercises/:id</code>
-            <button type="button" class="btn btn-ghost btn-xs" id="dialogCopyJsonBtn">Copy JSON</button>
+    <!-- Dataset Analytics -->
+    <section class="section" id="analytics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Dataset coverage</h2>
+            <p class="section-sub">
+              Live counts returned by <code>GET /api/summary</code> across body parts, difficulty tiers, and equipment.
+            </p>
           </div>
-          <pre class="json-viewer" id="dialogJsonViewer"><code></code></pre>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="panel">
+            <h3 class="panel-heading">Exercises by body part</h3>
+            <div class="bar-chart" id="bodyPartChart"></div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-heading">Top equipment</h3>
+            <div class="bar-chart" id="equipmentChart"></div>
+          </div>
+
+          <div class="panel panel-stack">
+            <div>
+              <h3 class="panel-heading">Difficulty distribution</h3>
+              <div class="bar-chart" id="difficultyChart"></div>
+            </div>
+            <div class="coverage-block">
+              <h3 class="panel-heading">Media and instruction completeness</h3>
+              <div class="coverage-list" id="coverageList"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </dialog>
+    </section>
 
-    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <!-- Endpoint Reference -->
+    <section class="section section-tinted" id="docs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">API reference</h2>
+            <p class="section-sub">
+              Base URL: <a href="https://exerciseslib.vercel.app/" target="_blank"
+                rel="noreferrer"><code>https://exerciseslib.vercel.app/</code></a>. Public read routes are cached at the
+              edge (<code>s-maxage=300</code>). Write routes require <code>x-api-key</code> matching
+              <code>ADMIN_API_KEY</code>.
+            </p>
+          </div>
+        </div>
 
-    <script type="module" src="/app.js"></script>
-  </body>
+        <div class="table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Access</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="http-badge get">GET</span></td>
+                <td><code>/api/info</code></td>
+                <td>Public</td>
+                <td>API metadata, version, data source, and endpoint directory</td>
+              </tr>
+              <tr>
+                <td><span class="http-badge get">GET</span></td>
+                <td><code>/api/summary</code></td>
+                <td>Public</td>
+                <td>Aggregated counts by body part, difficulty, equipment, and media coverage</td>
+              </tr>
+              <tr>
+                <td><span class="http-badge get">GET</span></td>
+                <td><code>/api/exercises</code></td>
+                <td>Public</td>
+                <td>Search (<code>q</code>), filter, sort (<code>sortBy</code>, <code>order</code>), and paginate
+                  (<code>page</code>, <code>limit</code>)</td>
+              </tr>
+              <tr>
+                <td><span class="http-badge get">GET</span></td>
+                <td><code>/api/exercises/meta</code></td>
+                <td>Public</td>
+                <td>Distinct body parts, targets, equipment, difficulties, categories, and total</td>
+              </tr>
+              <tr>
+                <td><span class="http-badge get">GET</span></td>
+                <td><code>/api/exercises/random</code></td>
+                <td>Public</td>
+                <td>Random sample (<code>count=1..50</code>) supporting all list filter parameters</td>
+              </tr>
+              <tr>
+                <td><span class="http-badge get">GET</span></td>
+                <td><code>/api/exercises/:idOrSlug</code></td>
+                <td>Public</td>
+                <td>Full exercise record by <code>exerciseId</code>, <code>slug</code>, or MongoDB <code>_id</code></td>
+              </tr>
+              <tr>
+                <td><span class="http-badge write">POST</span></td>
+                <td><code>/api/exercises</code></td>
+                <td><code>x-api-key</code></td>
+                <td>Create a new custom exercise document</td>
+              </tr>
+              <tr>
+                <td><span class="http-badge write">PUT</span></td>
+                <td><code>/api/exercises/:idOrSlug</code></td>
+                <td><code>x-api-key</code></td>
+                <td>Update fields on an existing exercise</td>
+              </tr>
+              <tr>
+                <td><span class="http-badge del">DELETE</span></td>
+                <td><code>/api/exercises/:idOrSlug</code></td>
+                <td><code>x-api-key</code></td>
+                <td>Remove an exercise by ID or slug</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-lockup">
+        <div class="footer-logo-row">
+          <img class="brand-logo" src="/logo.jpg?v=5" alt="ExercisesLib logo" width="36" height="36" />
+          <p class="footer-brand">ExercisesLib</p>
+        </div>
+        <p class="footer-note">
+          Metadata merged from <code>free-exercise-db</code> (Unlicense) and <code>exercises-dataset</code> (review Gym
+          visual attribution before commercial redistribution).
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://exerciseslib.vercel.app/" target="_blank" rel="noreferrer">Live Site</a>
+        <a href="https://github.com/VanshChauhanGit/ExercisesLib" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="/api/info" target="_blank" rel="noreferrer">/api/info</a>
+        <a href="/api/exercises/meta" target="_blank" rel="noreferrer">/api/exercises/meta</a>
+        <a href="/api/summary" target="_blank" rel="noreferrer">/api/summary</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Exercise Detail Dialog -->
+  <dialog class="exercise-dialog" id="exerciseDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <p class="dialog-eyebrow" id="dialogEyebrow">Exercise detail</p>
+          <h2 class="dialog-title" id="dialogTitle">Exercise</h2>
+        </div>
+        <button type="button" class="icon-btn" id="dialogClose" aria-label="Close detail dialog">
+          &#10005;
+        </button>
+      </header>
+
+      <div class="dialog-tabs" role="tablist" aria-label="Exercise detail view">
+        <button type="button" class="tab-btn is-active" data-dialog-tab="overview">Overview</button>
+        <button type="button" class="tab-btn" data-dialog-tab="json">Live JSON</button>
+      </div>
+
+      <div class="dialog-body" id="dialogOverview">
+        <div class="dialog-media-col">
+          <div class="dialog-media-frame">
+            <img id="dialogImg" src="" alt="" />
+            <div class="spotlight-media-fallback" id="dialogImgFallback" hidden>
+              No preview image available
+            </div>
+          </div>
+          <div class="dialog-thumb-strip" id="dialogThumbStrip"></div>
+        </div>
+
+        <div class="dialog-info-col">
+          <div class="tag-row" id="dialogTags"></div>
+          <p class="dialog-desc" id="dialogDesc"></p>
+
+          <dl class="spec-grid" id="dialogSpecs"></dl>
+
+          <div class="dialog-section">
+            <h3>Instructions</h3>
+            <ol class="instruction-list" id="dialogInstructions"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-json-pane" id="dialogJsonPane" hidden>
+        <div class="dialog-json-bar">
+          <code id="dialogEndpointUrl">GET /api/exercises/:id</code>
+          <button type="button" class="btn btn-ghost btn-xs" id="dialogCopyJsonBtn">Copy JSON</button>
+        </div>
+        <pre class="json-viewer" id="dialogJsonViewer"><code></code></pre>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+
 </html>

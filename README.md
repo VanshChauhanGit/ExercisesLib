@@ -1,9 +1,9 @@
 # ExercisesLib
 
-Public standalone exercise database, media store (**GIFs & images**), and REST API covering **2,082 unique exercises**.
+Public standalone exercise database, media store (**GIFs & images**), interactive API playground, and REST API covering **2,082 unique exercises**.
 
-- Suggested host URL: `https://exerciseslib.vercel.app` (or `https://api.exerciseslib.dev`)
-- Suggested GitHub repo: `exerciseslib`
+- **Live Webpage & API:** https://exerciseslib.vercel.app/
+- **GitHub Repository:** https://github.com/VanshChauhanGit/ExercisesLib
 - Read (`GET`) endpoints are **public** with CDN edge caching (`s-maxage=300`).
 - Write (`POST` / `PUT` / `DELETE`) endpoints are **protected** by `ADMIN_API_KEY` (`x-api-key` header or `Authorization: Bearer <key>`).
 
@@ -18,7 +18,8 @@ Public standalone exercise database, media store (**GIFs & images**), and REST A
 - `scripts/downloadMedia.js` — Resumable, concurrent downloader for all GIFs and images.
 - `scripts/seedDatabase.js` — Idempotent MongoDB bulk upserter (`bulkWrite`).
 - `scripts/stats.js` — Prints dataset and local media statistics.
-- `src/` — Express 5 + Mongoose 9 REST API.
+- `public/` — Interactive light/dark webpage, Exercise Explorer, and Live Public API Playground served at `/`.
+- `src/` — Express 5 + Mongoose 9 REST API (with automatic `data/exercises.json` fallback when MongoDB is unavailable).
 - `api/index.js` & `vercel.json` — Ready-to-deploy Vercel serverless configuration.
 
 > **Licensing note:** The metadata from `free-exercise-db` is Public Domain (Unlicense). Items sourced from `exercises-dataset` carry attribution metadata (`© Gym visual — https://gymvisual.com/`); review media licensing before commercial redistribution.

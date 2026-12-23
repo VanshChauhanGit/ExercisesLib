@@ -1,0 +1,27 @@
+{
+  "name": "ExercisesLib — Exercise Database & REST API",
+  "short_name": "ExercisesLib",
+  "description": "Public standalone exercise database, media store, and live REST API covering 2,082 unique gym exercises.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f5",
+  "theme_color": "#e84a27",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

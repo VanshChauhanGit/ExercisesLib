@@ -149,92 +149,119 @@ function animateCounter(el, target) {
   requestAnimationFrame(frame);
 }
 
-/* Hero Spotlight */
-function renderSpotlight(item) {
-  if (!item) return;
-  const img = $("#spotImage");
-  const fallback = $("#spotFallback");
-  const mediaSrc = item.gifUrl || item.imageUrl || item.media?.images?.[0] || "";
-  const isGif = Boolean(item.gifUrl);
+/* Hero Live JSON Terminal */
+let heroActiveUrl = "/api/exercises?bodyPart=chest&limit=1";
+let heroLastJson = null;
 
-  $("#spotTitle").textContent = item.name;
-  $("#spotMediaType").textContent = isGif ? "GIF" : "IMG";
-  $("#spotEndpoint").textContent = `GET /api/exercises/${item.slug || item.id}`;
-  $("#spotBadge").textContent = item.bodyPart ? `Live · ${item.bodyPart}` : "Live sample";
-
-  $("#spotTags").innerHTML = [
-    item.target ? `<span class="tag">${escapeHtml(item.target)}</span>` : "",
-    item.equipment ? `<span class="tag">${escapeHtml(item.equipment)}</span>` : "",
-    item.difficulty ? `<span class="tag diff-${escapeHtml(item.difficulty)}">${escapeHtml(item.difficulty)}</span>` : "",
-  ].join("");
-
-  if (mediaSrc) {
-    img.hidden = false;
-    fallback.hidden = true;
-    img.alt = `${item.name} exercise demonstration`;
-    img.src = mediaSrc;
-    img.onerror = () => {
-      const altSrc = item.imageUrl && item.imageUrl !== mediaSrc ? item.imageUrl : "";
-      if (altSrc) {
-        img.src = altSrc;
-        $("#spotMediaType").textContent = "IMG";
-      } else {
-        img.hidden = true;
-        fallback.hidden = false;
-        fallback.textContent = `${item.name} (${item.bodyPart})`;
-      }
+function compactForTerminal(data) {
+  // Trim very long arrays/strings purely for clean above-the-fold readability
+  if (data && Array.isArray(data.data) && data.data.length > 0) {
+    const ex = data.data[0];
+    return {
+      id: ex.id,
+      name: ex.name,
+      bodyPart: ex.bodyPart,
+      target: ex.target,
+      equipment: ex.equipment,
+      difficulty: ex.difficulty,
+      gifUrl: ex.gifUrl,
+      instructions: (ex.instructions || []).slice(0, 2),
+      pagination: data.pagination || undefined,
     };
-  } else {
-    img.hidden = true;
-    fallback.hidden = false;
-    fallback.textContent = `${item.name} (${item.bodyPart})`;
+  }
+  if (data && Array.isArray(data.equipment) && data.equipment.length > 6) {
+    return {
+      total: data.total,
+      bodyParts: data.bodyParts,
+      equipment: [...data.equipment.slice(0, 5), `... +${data.equipment.length - 5} more`],
+      difficulties: data.difficulties,
+    };
+  }
+  return data;
+}
+
+async function loadHeroEndpoint(url) {
+  heroActiveUrl = url;
+  const body = $("#heroJsonBody");
+  const status = $("#heroLatency");
+  const pathEl = $("#heroTermPath");
+  const sizeEl = $("#heroPayloadSize");
+  const stepRoute = $("#flowStepRoute");
+  const stepSource = $("#flowStepSource");
+  const stepCount = $("#flowStepCount");
+  const stepStatus = $("#flowStepStatus");
+  const steps = $$("#heroFlowSteps .flow-step");
+
+  // Reset step animations smoothly
+  steps.forEach((s) => s.classList.remove("is-done"));
+  if (body) body.classList.add("is-loading");
+  if (pathEl) pathEl.textContent = url;
+  if (stepRoute) stepRoute.textContent = url.split("?")[0];
+
+  try {
+    const res = await apiFetch(url);
+    heroLastJson = res.data;
+    if (status) status.textContent = `REST v1.0 · ${res.elapsed} ms`;
+    if (sizeEl) sizeEl.textContent = `${res.sizeKb} KB`;
+    if (stepSource) stepSource.textContent = res.source || "server";
+    if (stepStatus) stepStatus.textContent = `${res.status} OK · ${res.elapsed}ms`;
+
+    if (stepCount) {
+      if (typeof res.data?.pagination?.total === "number") {
+        stepCount.textContent = `${res.data.pagination.total.toLocaleString()} matched`;
+      } else if (Array.isArray(res.data?.data)) {
+        stepCount.textContent = `${res.data.data.length} sampled`;
+      } else if (typeof res.data?.total === "number") {
+        stepCount.textContent = `${res.data.total.toLocaleString()} total`;
+      } else {
+        stepCount.textContent = "1 payload";
+      }
+    }
+
+    if (body) {
+      body.innerHTML = `<code>${highlightJson(compactForTerminal(res.data))}</code>`;
+    }
+
+    // Staggered pipeline trace reveal
+    steps.forEach((s, idx) => {
+      setTimeout(() => s.classList.add("is-done"), idx * 110);
+    });
+  } catch (err) {
+    if (status) status.textContent = "Connection error";
+    if (stepStatus) stepStatus.textContent = "Error";
+    if (body) {
+      body.innerHTML = `<code>${highlightJson({ error: err.message })}</code>`;
+    }
+    steps.forEach((s) => s.classList.add("is-done"));
+  } finally {
+    if (body) body.classList.remove("is-loading");
   }
 }
 
 async function initHeroSpotlight() {
-  try {
-    const res = await apiFetch("/api/exercises/random?count=6&hasGif=true");
-    state.heroItems = Array.isArray(res.data?.data) ? res.data.data : [];
-    if (!state.heroItems.length) return;
-    renderSpotlight(state.heroItems[0]);
-
-    // Update detail test path with a real valid slug if desired
-    const firstValid = state.heroItems[0];
-    if (firstValid?.slug) {
-      state.playground.params.idOrSlug = firstValid.slug;
-    }
-
-    $("#spotPrev").addEventListener("click", () => {
-      state.heroIndex = (state.heroIndex - 1 + state.heroItems.length) % state.heroItems.length;
-      renderSpotlight(state.heroItems[state.heroIndex]);
-      resetHeroTimer();
+  const pills = $$("[data-hero-ep]");
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      pills.forEach((p) => {
+        p.classList.remove("is-active");
+        p.setAttribute("aria-selected", "false");
+      });
+      pill.classList.add("is-active");
+      pill.setAttribute("aria-selected", "true");
+      loadHeroEndpoint(pill.dataset.heroEp);
     });
-    $("#spotNext").addEventListener("click", () => {
-      state.heroIndex = (state.heroIndex + 1) % state.heroItems.length;
-      renderSpotlight(state.heroItems[state.heroIndex]);
-      resetHeroTimer();
-    });
-    $("#spotInspect").addEventListener("click", () => {
-      const current = state.heroItems[state.heroIndex];
-      if (current) openExerciseDialog(current.slug || current.id, "json");
-    });
+  });
 
-    resetHeroTimer();
-  } catch (err) {
-    $("#spotTitle").textContent = "API ready to explore";
-    $("#spotFallback").hidden = false;
-    $("#spotFallback").textContent = err.message;
+  const copyJsonBtn = $("#heroCopyJsonBtn");
+  if (copyJsonBtn) {
+    copyJsonBtn.addEventListener("click", () => {
+      if (!heroLastJson) return;
+      navigator.clipboard.writeText(JSON.stringify(heroLastJson, null, 2));
+      showToast("Live JSON copied");
+    });
   }
-}
 
-function resetHeroTimer() {
-  clearInterval(state.heroTimer);
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  state.heroTimer = setInterval(() => {
-    if (!state.heroItems.length) return;
-    state.heroIndex = (state.heroIndex + 1) % state.heroItems.length;
-    renderSpotlight(state.heroItems[state.heroIndex]);
-  }, 5500);
+  await loadHeroEndpoint(heroActiveUrl);
 }
 
 /* Explorer */
@@ -993,11 +1020,13 @@ function renderBarChart(containerId, entries, altColor = false) {
     )
     .join("");
 
-  requestAnimationFrame(() => {
-    container.querySelectorAll(".bar-fill").forEach((bar) => {
-      bar.style.width = `${bar.dataset.width}%`;
+  if (analyticsRevealed) {
+    requestAnimationFrame(() => {
+      container.querySelectorAll(".bar-fill").forEach((bar) => {
+        bar.style.width = `${bar.dataset.width}%`;
+      });
     });
-  });
+  }
 }
 
 function renderSummary(summary) {
@@ -1028,12 +1057,73 @@ function renderSummary(summary) {
   `;
 }
 
+/* Scroll Progress, Parallax & Reveal Animations */
+let analyticsRevealed = false;
+function animateVisibleBars() {
+  $$("#analytics .bar-fill").forEach((bar) => {
+    bar.style.width = `${bar.dataset.width}%`;
+  });
+}
+
+function initScrollAnimations() {
+  const header = $(".site-header");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Assign reveal classes to page sections cleanly
+  $$(".section-head, .test-suite-panel, .playground-grid, .table-wrap, .footer-inner").forEach((el) => {
+    el.classList.add("reveal");
+  });
+  $$(".pillars-grid, .analytics-grid").forEach((el) => {
+    el.classList.add("reveal-stagger");
+  });
+
+  if (reduceMotion) {
+    $$(".reveal, .reveal-stagger").forEach((el) => el.classList.add("is-visible"));
+    analyticsRevealed = true;
+    animateVisibleBars();
+    return;
+  }
+
+  // Smooth scroll-aware glass header
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      if (header) header.classList.toggle("is-scrolled", y > 20);
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // IntersectionObserver for smooth scroll reveals
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        if (entry.target.classList.contains("analytics-grid")) {
+          analyticsRevealed = true;
+          animateVisibleBars();
+        }
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  $$(".reveal, .reveal-stagger").forEach((el) => observer.observe(el));
+}
+
 /* Bootstrap */
 async function init() {
   initTheme();
   initDialog();
   bindExplorerEvents();
   initPlayground();
+  initScrollAnimations();
 
   const [metaRes, summaryRes] = await Promise.all([
     apiFetch("/api/exercises/meta"),
