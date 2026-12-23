@@ -1,0 +1,24 @@
+{
+  "name": "exerciselib",
+  "version": "1.0.0",
+  "description": "ExerciseLib — Public standalone exercise database, media store (images & GIFs), and REST API (2,000+ exercises)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "fetch-data": "node scripts/fetchDatasets.js",
+    "download-media": "node scripts/downloadMedia.js",
+    "seed": "node scripts/seedDatabase.js",
+    "stats": "node scripts/stats.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
